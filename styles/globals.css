@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ==========================
+   Palette sampled from attached logo
+   - navy:   #101150  (deep blue)
+   - red:    #AF0F1A  (auburn / logo red)
+   - mauve:  #A98893  (muted mauve)
+   - light:  #E0DBDC  (pale rose / light)
+   ========================== */
+@layer base {
+  :root {
+    /* --- sampled palette (HSL triples for alpha-friendly use) --- */
+    --navy: 239.1 66.7% 18.8%;    /* #101150 */
+    --red: 356.0 84.2% 37.3%;     /* #af0f1a */
+    --mauve: 340.0 16.1% 59.8%;   /* #a98893 */
+    --pale: 348.0 7.5% 86.9%;     /* #e0dbdc */
+
+    /* Background gradient tokens (light, non-white) */
+    --bg-start: var(--pale);      /* pale rose */
+    --bg-end: var(--mauve);      /* soft mauve */
+
+    /* Semantic tokens mapped to palette */
+    --background-gradient: linear-gradient(135deg, hsl(var(--bg-start)), hsl(var(--bg-end)));
+    --background: var(--bg-start); /* fallback single color */
+    --foreground: 240 6% 10%;     /* dark text color on light background */
+
+    --card-bg: 348 7.5% 95%;      /* very light card (not pure white) */
+    --card-foreground: 240 6% 10%;
+
+    --primary: var(--navy);
+    --primary-foreground: 0 0% 98%;   /* white text on navy buttons */
+
+    --accent: var(--mauve);
+    --accent-foreground: 0 0% 6%;
+
+    --destructive: var(--red);
+    --destructive-foreground: 0 0% 98%;
+
+    /* controls */
+    --border: 340 8% 82%;   /* soft border on light surfaces */
+    --input: 340 7% 92%;
+    --ring: 239.1 66.7% 35%; /* navy-ish semi strong ring */
+
+    --radius: 0.5rem;
+  }
+
+  /* Mirror root so `.dark` toggles won't invert anything unexpectedly */
+  .dark {
+    --bg-start: var(--pale);
+    --bg-end: var(--mauve);
+    --background-gradient: linear-gradient(135deg, hsl(var(--bg-start)), hsl(var(--bg-end)));
+    --background: var(--bg-start);
+    --foreground: 240 6% 10%;
+
+    --card-bg: 348 7.5% 95%;
+    --card-foreground: 240 6% 10%;
+
+    --primary: var(--navy);
+    --primary-foreground: 0 0% 98%;
+
+    --destructive: var(--red);
+    --destructive-foreground: 0 0% 98%;
+  }
+}
+
+/* ==========================
+   Base styles + CTA implementations
+   ========================== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    /* light non-white gradient background */
+    background-image: var(--background-gradient);
+    background-attachment: fixed;
+    background-size: cover;
+    color: hsl(var(--foreground));
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  /* Generic card: slightly tinted, not pure white, with clear text contrast */
+  .card {
+    background: hsl(var(--card-bg));
+    color: hsl(var(--card-foreground));
+    border-radius: calc(var(--radius) + 0.25rem);
+    padding: 1rem;
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 6px 20px rgba(16, 17, 80, 0.06);
+  }
+
+  /* PRIMARY CTA: navy button with white text (follows logo theme) */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.08);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(16,17,80,0.12);
+    transition: transform .08s ease, box-shadow .12s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(16,17,80,0.16);
+  }
+  .btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px hsla(var(--ring) / 0.12), 0 8px 24px rgba(16,17,80,0.14);
+  }
+
+  /* SECONDARY / DESTRUCTIVE CTA: red button (logo auburn/red) */
+  .btn-destructive {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.08);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn-destructive:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+  }
+  .btn-destructive:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px hsla(var(--ring) / 0.12);
+  }
+
+  /* ACCENT / TERTIARY: mauve-tinted outline button */
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    background: transparent;
+    color: hsl(var(--accent-foreground));
+    border-radius: var(--radius);
+    border: 1.5px solid hsl(var(--accent));
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-accent:hover {
+    background: hsla(var(--accent) / 0.08);
+  }
+
+  /* Inputs: light surfaces with dark text */
+  input, textarea, select {
+    background: hsl(var(--input));
+    color: hsl(var(--foreground));
+    border: 1px solid rgba(16,17,80,0.06);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    box-shadow: none;
+  }
+  input::placeholder, textarea::placeholder {
+    color: hsl(0 0% 45%);
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px hsla(var(--ring) / 0.08);
+    border-color: hsl(var(--primary));
+  }
+
+  /* Links: use navy for inline links to reflect logo */
+  a {
+    color: hsl(var(--primary));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Badge / small highlight using logo red */
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.45rem;
+    border-radius: 999px;
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
